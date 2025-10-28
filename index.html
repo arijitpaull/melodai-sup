@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MelodAI — Your AI Powered Music Studio</title>
+  <meta name="description" content="MelodAI: Your AI Powered Music Studio. Contact support at appsanant@gmail.com." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --fg: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #00A9A7;
+      --accent-dark: #026867;
+      --card: #111217;
+      --border: #1f2937;
+    }
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(0,169,167,0.15), transparent 60%), var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Splash Screen Styles */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeOut 0.5s ease 2s forwards;
+    }
+    #splash-screen img {
+      max-width: 200px;
+      height: auto;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+    
+    /* Main Content */
+    #main-content {
+      opacity: 0;
+      animation: fadeIn 0.5s ease 2.5s forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    
+    a { 
+      color: inherit; 
+      text-decoration: none; 
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 20px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+      min-height: 80vh;
+    }
+    .mockup-img {
+      max-width: 400px;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 48px;
+      margin-top: -40px;
+    }
+    .content h1 {
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .content p {
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 400;
+      color: var(--muted);
+      margin: 0 0 32px;
+      letter-spacing: -0.01em;
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 8px 24px rgba(0,169,167,0.3), 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 200ms ease;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+    .btn:focus { 
+      outline: 3px solid rgba(0,169,167,0.5); 
+      outline-offset: 3px; 
+    }
+    .btn:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 12px 32px rgba(0,169,167,0.4), 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    footer {
+      text-align: center;
+      padding: 32px 12px 48px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #6b7280;
+      letter-spacing: 0.02em;
+    }
+    footer small {
+      opacity: 0.8;
+    }
+    .footer-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--accent);
+      font-size: 13px;
+      transition: color 200ms ease;
+    }
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+    @media (max-width: 900px) {
+      .container { 
+        grid-template-columns: 1fr; 
+        gap: 36px; 
+        padding-top: 40px; 
+      }
+      .mockup-img { 
+        order: -1; 
+      }
+      .content { 
+        text-align: center; 
+      }
+    }
+    @media (max-width: 600px) {
+      .btn {
+        padding: 14px 28px;
+        font-size: 15px;
+      }
+      .footer-links {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <img src="logo.png" alt="MelodAI Logo" />
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content">
+    <main class="container" role="main">
+      <img class="mockup-img" src="melodaimockup.png" alt="MelodAI App Mockup" />
+      <section class="content">
+        <h1>MelodAI</h1>
+        <p>Your AI Powered Music Studio</p>
+        <a class="btn" href="mailto:appsanant@gmail.com?subject=Support%20Request%20%7C%20MelodAI" role="button">
+          Contact for Support
+        </a>
+      </section>
+    </main>
+    <footer>
+      <small>Made by SCULPT</small>
+      <div class="footer-links">
+        <a href="https://doc-hosting.flycricket.io/melodai-privacy-policy/ce745de1-7b27-41b0-8e19-7fba528e07ab/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="https://app.websitepolicies.com/policies/view/46505mka" target="_blank" rel="noopener noreferrer">Terms & Conditions</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
